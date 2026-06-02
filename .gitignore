@@ -1,0 +1,115 @@
+# SaffronLedgr — .gitignore
+# started this at like 11pm, now it's 2am. don't ask me why i'm still here
+# TODO: ask Priya about the .env.vault situation from last sprint
+
+# === node stuff ===
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# build output / dist
+dist/
+build/
+.next/
+out/
+.nuxt/
+.cache/
+.parcel-cache/
+
+# env files — DO NOT COMMIT THESE. i mean it. i've had to rotate keys twice already
+.env
+.env.local
+.env.*.local
+.env.production
+.env.staging
+# .env.example is fine, leave that alone
+
+# secrets / certs / the usual disaster zone
+*.pem
+*.key
+*.crt
+*.pfx
+*.p12
+secrets/
+certs/
+private/
+credentials.json
+service-account.json
+
+# database
+*.sqlite
+*.sqlite3
+*.db
+# the postgres dump from the feb 14 incident — never again
+*.sql.bak
+
+# logs — personne n'a besoin de ça dans le repo
+logs/
+*.log
+*.log.*
+
+# OS garbage
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# editor stuff
+.vscode/settings.json
+# keeping launch.json actually, has our debug configs
+!.vscode/launch.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.swp
+*.swo
+
+# coverage / test artifacts
+coverage/
+.nyc_output/
+*.lcov
+test-results/
+playwright-report/
+
+# temp / scratch files (mine and Tomás's junk)
+tmp/
+temp/
+scratch/
+*.tmp
+*.bak
+*.orig
+# JIRA-3341 — removing these automatically now
+*.fixme
+
+# saffron-specific data exports — these can be HUGE
+exports/
+data/dumps/
+uploads/local/
+*.saffron_export
+
+# python (we have one script, don't judge me)
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# terraform (maybe someday)
+# .terraform/
+# *.tfstate
+# *.tfstate.backup
+
+# misc / idk
+*.zip
+*.tar.gz
+!fixtures/*.tar.gz
